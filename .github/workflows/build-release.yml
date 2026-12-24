@@ -83,6 +83,7 @@ jobs:
                 libdistro-info-perl \
                 libelf-dev \
                 libssl-dev \
+                pkgconf \
                 rsync \
                 wget \
                 xz-utils
