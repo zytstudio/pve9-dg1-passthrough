@@ -153,6 +153,17 @@ jobs:
               test -n "$build_dir"
 
               mk-build-deps -ir -t "apt-get -y" "$build_dir/debian/control"
+
+              # PVE 7.0.14-36's Xe driver adds this firmware requirement for
+              # Nova Lake (NVL), unrelated to DG1 passthrough. The matching
+              # pve-firmware package is not part of this kernel build/release.
+              # Whitelist only this known upstream delta; any other firmware
+              # list changes must still fail fwcheck for review.
+              fwlist_baseline="$build_dir/fwlist-previous-amd64"
+              test -f "$fwlist_baseline"
+              if ! grep -Fqx 'xe/nvl_gsc_1.bin kernel/drivers/gpu/drm/xe/xe.ko' "$fwlist_baseline"; then
+                printf '%s\n' 'xe/nvl_gsc_1.bin kernel/drivers/gpu/drm/xe/xe.ko' >> "$fwlist_baseline"
+              fi
               make deb
 
               patched_source="$build_dir/ubuntu-kernel/drivers/pci/quirks.c"
@@ -225,6 +236,7 @@ jobs:
           - Architecture: amd64
           - Kernel package revision: dg1
           - The packages include the Intel DG1 PCI reset/config-space workaround.
+          - The kernel's unrelated Nova Lake Xe firmware check is explicitly whitelisted; this release does not include that firmware.
           - Verify downloads with: sha256sum -c SHA256SUMS
 
           These packages are intended for testing and should be installed only
