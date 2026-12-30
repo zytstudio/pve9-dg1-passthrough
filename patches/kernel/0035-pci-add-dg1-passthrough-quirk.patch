@@ -33,3 +33,4 @@ index 21e1acd3cffe..6f7644b2cb58 100644
 +
 +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x4905, quirk_intel_dg1_pve_fix);
 +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x4908, quirk_intel_dg1_pve_fix);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x4909, quirk_intel_dg1_pve_fix);//Intel Corporation DG1 [Iris Xe MAX 100] [8086:4909] (rev 01)
